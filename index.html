@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Piano</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body
+    class="min-h-screen bg-gradient-to-br from-zinc-900 via-zinc-900 to-black flex items-center justify-center p-4 sm:p-8 text-white selection:bg-indigo-500/30 relative">
+
+    <!-- Ambient background glows -->
+    <div class="fixed inset-0 flex justify-center items-center pointer-events-none z-0">
+        <div
+            class="absolute w-[300px] h-[300px] sm:w-[600px] sm:h-[400px] bg-indigo-600/10 rounded-full blur-[100px] sm:blur-[140px] translate-x-[-10%] translate-y-[-10%]">
+        </div>
+        <div
+            class="absolute w-[250px] h-[250px] sm:w-[500px] sm:h-[300px] bg-blue-500/10 rounded-full blur-[100px] sm:blur-[120px] translate-x-[15%] translate-y-[15%]">
+        </div>
+    </div>
+
+    <!-- Floating Glass Panel -->
+    <div
+        class="relative z-10 p-4 sm:p-8 md:p-12 lg:p-16 rounded-[2rem] bg-white/[0.02] backdrop-blur-3xl border border-white/[0.05] shadow-[0_30px_60px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.05)] flex flex-col items-center max-w-full">
+
+        <!-- Header -->
+        <div class="text-center mb-8 sm:mb-12">
+            <h1
+                class="text-[10px] sm:text-xs md:text-sm tracking-[0.5em] uppercase text-zinc-400 font-light select-none">
+                Studio Piano</h1>
+            <div
+                class="mt-4 w-8 sm:w-12 h-[1px] bg-gradient-to-r from-transparent via-zinc-500/50 to-transparent mx-auto">
+            </div>
+        </div>
+
+        <!-- Piano Container -->
+        <div
+            class="relative p-2 sm:p-3 md:p-4 bg-gradient-to-b from-[#1a1a1a] to-[#0a0a0a] rounded-xl sm:rounded-2xl md:rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.9),inset_0_2px_2px_rgba(255,255,255,0.05)] border border-black overflow-x-auto max-w-[95vw] xl:max-w-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:'none'] [scrollbar-width:'none']">
+
+            <!-- Red felt strip -->
+            <div
+                class="absolute top-0 left-0 right-0 h-1 sm:h-1.5 md:h-2 lg:h-3 bg-[#8b0000] rounded-t-lg shadow-[inset_0_-2px_4px_rgba(0,0,0,0.5)] z-0 opacity-80">
+            </div>
+
+            <!-- Keys Wrapper -->
+            <div class="relative flex mt-1 md:mt-2 lg:mt-3 z-10">
+
+                <!-- Octave 3 -->
+                <!-- C3 -->
+                <div class="relative shrink-0">
+                    <div
+                        class="w-12 sm:w-14 md:w-16 lg:w-20 h-48 sm:h-56 md:h-64 lg:h-80 bg-gradient-to-b from-[#fffff8] to-[#f0f0e8] border-x border-b-[8px] md:border-b-[10px] lg:border-b-[12px] border-x-gray-300 border-b-gray-300 rounded-b-md sm:rounded-b-lg flex justify-center items-end pb-2 sm:pb-3 transition-all duration-100 cursor-pointer shadow-[0_4px_6px_rgba(0,0,0,0.2),inset_0_-1px_2px_rgba(255,255,255,0.8)] hover:border-b-[4px] hover:md:border-b-[5px] hover:lg:border-b-[6px] hover:translate-y-[4px] hover:md:translate-y-[5px] hover:lg:translate-y-[6px] hover:shadow-[0_2px_3px_rgba(0,0,0,0.2),inset_0_-1px_2px_rgba(255,255,255,0.8)] hover:bg-[#e8e8e0]">
+                        <span
+                            class="text-[9px] sm:text-[10px] md:text-xs text-gray-400/70 font-medium select-none">C3</span>
+                    </div>
+                    <!-- C#3 -->
+                    <div
+                        class="absolute top-0 -right-[14px] sm:-right-[17px] md:-right-[19px] lg:-right-[24px] w-[28px] sm:w-[34px] md:w-[38px] lg:w-[48px] h-32 sm:h-36 md:h-40 lg:h-52 z-20 cursor-pointer group/black">
+                        <div
+                            class="w-full h-full bg-gradient-to-b from-gray-700 via-gray-900 to-[#111] rounded-b-sm border-x border-gray-500/30 border-b-[8px] md:border-b-[10px] lg:border-b-[12px] border-[#000] shadow-[0_8px_12px_rgba(0,0,0,0.8),inset_0_1px_2px_rgba(255,255,255,0.2)] group-hover/black:border-b-[4px] group-hover/black:md:border-b-[5px] group-hover/black:lg:border-b-[6px] group-hover/black:translate-y-[4px] group-hover/black:md:translate-y-[5px] group-hover/black:lg:translate-y-[6px] group-hover/black:shadow-[0_4px_6px_rgba(0,0,0,0.8),inset_0_1px_2px_rgba(255,255,255,0.2)] transition-all duration-100 flex justify-center items-end pb-1 lg:pb-2">
+                            <span
+                                class="text-[7px] sm:text-[8px] lg:text-[9px] text-gray-300 font-medium select-none group-hover/black:text-white">C#3</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- D3 -->
+                <div class="relative shrink-0">
+                    <div
+                        class="w-12 sm:w-14 md:w-16 lg:w-20 h-48 sm:h-56 md:h-64 lg:h-80 bg-gradient-to-b from-[#fffff8] to-[#f0f0e8] border-x border-b-[8px] md:border-b-[10px] lg:border-b-[12px] border-x-gray-300 border-b-gray-300 rounded-b-md sm:rounded-b-lg flex justify-center items-end pb-2 sm:pb-3 transition-all duration-100 cursor-pointer shadow-[0_4px_6px_rgba(0,0,0,0.2),inset_0_-1px_2px_rgba(255,255,255,0.8)] hover:border-b-[4px] hover:md:border-b-[5px] hover:lg:border-b-[6px] hover:translate-y-[4px] hover:md:translate-y-[5px] hover:lg:translate-y-[6px] hover:shadow-[0_2px_3px_rgba(0,0,0,0.2),inset_0_-1px_2px_rgba(255,255,255,0.8)] hover:bg-[#e8e8e0]">
+                        <span
+                            class="text-[9px] sm:text-[10px] md:text-xs text-gray-400/70 font-medium select-none">D3</span>
+                    </div>
+                    <!-- D#3 -->
+                    <div
+                        class="absolute top-0 -right-[14px] sm:-right-[17px] md:-right-[19px] lg:-right-[24px] w-[28px] sm:w-[34px] md:w-[38px] lg:w-[48px] h-32 sm:h-36 md:h-40 lg:h-52 z-20 cursor-pointer group/black">
+                        <div
+                            class="w-full h-full bg-gradient-to-b from-gray-700 via-gray-900 to-[#111] rounded-b-sm border-x border-gray-500/30 border-b-[8px] md:border-b-[10px] lg:border-b-[12px] border-[#000] shadow-[0_8px_12px_rgba(0,0,0,0.8),inset_0_1px_2px_rgba(255,255,255,0.2)] group-hover/black:border-b-[4px] group-hover/black:md:border-b-[5px] group-hover/black:lg:border-b-[6px] group-hover/black:translate-y-[4px] group-hover/black:md:translate-y-[5px] group-hover/black:lg:translate-y-[6px] group-hover/black:shadow-[0_4px_6px_rgba(0,0,0,0.8),inset_0_1px_2px_rgba(255,255,255,0.2)] transition-all duration-100 flex justify-center items-end pb-1 lg:pb-2">
+                            <span
+                                class="text-[7px] sm:text-[8px] lg:text-[9px] text-gray-300 font-medium select-none group-hover/black:text-white">D#3</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- E3 -->
+                <div class="relative shrink-0">
+                    <div
+                        class="w-12 sm:w-14 md:w-16 lg:w-20 h-48 sm:h-56 md:h-64 lg:h-80 bg-gradient-to-b from-[#fffff8] to-[#f0f0e8] border-x border-b-[8px] md:border-b-[10px] lg:border-b-[12px] border-x-gray-300 border-b-gray-300 rounded-b-md sm:rounded-b-lg flex justify-center items-end pb-2 sm:pb-3 transition-all duration-100 cursor-pointer shadow-[0_4px_6px_rgba(0,0,0,0.2),inset_0_-1px_2px_rgba(255,255,255,0.8)] hover:border-b-[4px] hover:md:border-b-[5px] hover:lg:border-b-[6px] hover:translate-y-[4px] hover:md:translate-y-[5px] hover:lg:translate-y-[6px] hover:shadow-[0_2px_3px_rgba(0,0,0,0.2),inset_0_-1px_2px_rgba(255,255,255,0.8)] hover:bg-[#e8e8e0]">
+                        <span
+                            class="text-[9px] sm:text-[10px] md:text-xs text-gray-400/70 font-medium select-none">E3</span>
+                    </div>
+                </div>
+
+                <!-- F3 -->
+                <div class="relative shrink-0">
+                    <div
+                        class="w-12 sm:w-14 md:w-16 lg:w-20 h-48 sm:h-56 md:h-64 lg:h-80 bg-gradient-to-b from-[#fffff8] to-[#f0f0e8] border-x border-b-[8px] md:border-b-[10px] lg:border-b-[12px] border-x-gray-300 border-b-gray-300 rounded-b-md sm:rounded-b-lg flex justify-center items-end pb-2 sm:pb-3 transition-all duration-100 cursor-pointer shadow-[0_4px_6px_rgba(0,0,0,0.2),inset_0_-1px_2px_rgba(255,255,255,0.8)] hover:border-b-[4px] hover:md:border-b-[5px] hover:lg:border-b-[6px] hover:translate-y-[4px] hover:md:translate-y-[5px] hover:lg:translate-y-[6px] hover:shadow-[0_2px_3px_rgba(0,0,0,0.2),inset_0_-1px_2px_rgba(255,255,255,0.8)] hover:bg-[#e8e8e0]">
+                        <span
+                            class="text-[9px] sm:text-[10px] md:text-xs text-gray-400/70 font-medium select-none">F3</span>
+                    </div>
+                    <!-- F#3 -->
+                    <div
+                        class="absolute top-0 -right-[14px] sm:-right-[17px] md:-right-[19px] lg:-right-[24px] w-[28px] sm:w-[34px] md:w-[38px] lg:w-[48px] h-32 sm:h-36 md:h-40 lg:h-52 z-20 cursor-pointer group/black">
+                        <div
+                            class="w-full h-full bg-gradient-to-b from-gray-700 via-gray-900 to-[#111] rounded-b-sm border-x border-gray-500/30 border-b-[8px] md:border-b-[10px] lg:border-b-[12px] border-[#000] shadow-[0_8px_12px_rgba(0,0,0,0.8),inset_0_1px_2px_rgba(255,255,255,0.2)] group-hover/black:border-b-[4px] group-hover/black:md:border-b-[5px] group-hover/black:lg:border-b-[6px] group-hover/black:translate-y-[4px] group-hover/black:md:translate-y-[5px] group-hover/black:lg:translate-y-[6px] group-hover/black:shadow-[0_4px_6px_rgba(0,0,0,0.8),inset_0_1px_2px_rgba(255,255,255,0.2)] transition-all duration-100 flex justify-center items-end pb-1 lg:pb-2">
+                            <span
+                                class="text-[7px] sm:text-[8px] lg:text-[9px] text-gray-300 font-medium select-none group-hover/black:text-white">F#3</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- G3 -->
+                <div class="relative shrink-0">
+                    <div
+                        class="w-12 sm:w-14 md:w-16 lg:w-20 h-48 sm:h-56 md:h-64 lg:h-80 bg-gradient-to-b from-[#fffff8] to-[#f0f0e8] border-x border-b-[8px] md:border-b-[10px] lg:border-b-[12px] border-x-gray-300 border-b-gray-300 rounded-b-md sm:rounded-b-lg flex justify-center items-end pb-2 sm:pb-3 transition-all duration-100 cursor-pointer shadow-[0_4px_6px_rgba(0,0,0,0.2),inset_0_-1px_2px_rgba(255,255,255,0.8)] hover:border-b-[4px] hover:md:border-b-[5px] hover:lg:border-b-[6px] hover:translate-y-[4px] hover:md:translate-y-[5px] hover:lg:translate-y-[6px] hover:shadow-[0_2px_3px_rgba(0,0,0,0.2),inset_0_-1px_2px_rgba(255,255,255,0.8)] hover:bg-[#e8e8e0]">
+                        <span
+                            class="text-[9px] sm:text-[10px] md:text-xs text-gray-400/70 font-medium select-none">G3</span>
+                    </div>
+                    <!-- G#3 -->
+                    <div
+                        class="absolute top-0 -right-[14px] sm:-right-[17px] md:-right-[19px] lg:-right-[24px] w-[28px] sm:w-[34px] md:w-[38px] lg:w-[48px] h-32 sm:h-36 md:h-40 lg:h-52 z-20 cursor-pointer group/black">
+                        <div
+                            class="w-full h-full bg-gradient-to-b from-gray-700 via-gray-900 to-[#111] rounded-b-sm border-x border-gray-500/30 border-b-[8px] md:border-b-[10px] lg:border-b-[12px] border-[#000] shadow-[0_8px_12px_rgba(0,0,0,0.8),inset_0_1px_2px_rgba(255,255,255,0.2)] group-hover/black:border-b-[4px] group-hover/black:md:border-b-[5px] group-hover/black:lg:border-b-[6px] group-hover/black:translate-y-[4px] group-hover/black:md:translate-y-[5px] group-hover/black:lg:translate-y-[6px] group-hover/black:shadow-[0_4px_6px_rgba(0,0,0,0.8),inset_0_1px_2px_rgba(255,255,255,0.2)] transition-all duration-100 flex justify-center items-end pb-1 lg:pb-2">
+                            <span
+                                class="text-[7px] sm:text-[8px] lg:text-[9px] text-gray-300 font-medium select-none group-hover/black:text-white">G#3</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- A3 -->
+                <div class="relative shrink-0">
+                    <div
+                        class="w-12 sm:w-14 md:w-16 lg:w-20 h-48 sm:h-56 md:h-64 lg:h-80 bg-gradient-to-b from-[#fffff8] to-[#f0f0e8] border-x border-b-[8px] md:border-b-[10px] lg:border-b-[12px] border-x-gray-300 border-b-gray-300 rounded-b-md sm:rounded-b-lg flex justify-center items-end pb-2 sm:pb-3 transition-all duration-100 cursor-pointer shadow-[0_4px_6px_rgba(0,0,0,0.2),inset_0_-1px_2px_rgba(255,255,255,0.8)] hover:border-b-[4px] hover:md:border-b-[5px] hover:lg:border-b-[6px] hover:translate-y-[4px] hover:md:translate-y-[5px] hover:lg:translate-y-[6px] hover:shadow-[0_2px_3px_rgba(0,0,0,0.2),inset_0_-1px_2px_rgba(255,255,255,0.8)] hover:bg-[#e8e8e0]">
+                        <span
+                            class="text-[9px] sm:text-[10px] md:text-xs text-gray-400/70 font-medium select-none">A3</span>
+                    </div>
+                    <!-- A#3 -->
+                    <div
+                        class="absolute top-0 -right-[14px] sm:-right-[17px] md:-right-[19px] lg:-right-[24px] w-[28px] sm:w-[34px] md:w-[38px] lg:w-[48px] h-32 sm:h-36 md:h-40 lg:h-52 z-20 cursor-pointer group/black">
+                        <div
+                            class="w-full h-full bg-gradient-to-b from-gray-700 via-gray-900 to-[#111] rounded-b-sm border-x border-gray-500/30 border-b-[8px] md:border-b-[10px] lg:border-b-[12px] border-[#000] shadow-[0_8px_12px_rgba(0,0,0,0.8),inset_0_1px_2px_rgba(255,255,255,0.2)] group-hover/black:border-b-[4px] group-hover/black:md:border-b-[5px] group-hover/black:lg:border-b-[6px] group-hover/black:translate-y-[4px] group-hover/black:md:translate-y-[5px] group-hover/black:lg:translate-y-[6px] group-hover/black:shadow-[0_4px_6px_rgba(0,0,0,0.8),inset_0_1px_2px_rgba(255,255,255,0.2)] transition-all duration-100 flex justify-center items-end pb-1 lg:pb-2">
+                            <span
+                                class="text-[7px] sm:text-[8px] lg:text-[9px] text-gray-300 font-medium select-none group-hover/black:text-white">A#3</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- B3 -->
+                <div class="relative shrink-0">
+                    <div
+                        class="w-12 sm:w-14 md:w-16 lg:w-20 h-48 sm:h-56 md:h-64 lg:h-80 bg-gradient-to-b from-[#fffff8] to-[#f0f0e8] border-x border-b-[8px] md:border-b-[10px] lg:border-b-[12px] border-x-gray-300 border-b-gray-300 rounded-b-md sm:rounded-b-lg flex justify-center items-end pb-2 sm:pb-3 transition-all duration-100 cursor-pointer shadow-[0_4px_6px_rgba(0,0,0,0.2),inset_0_-1px_2px_rgba(255,255,255,0.8)] hover:border-b-[4px] hover:md:border-b-[5px] hover:lg:border-b-[6px] hover:translate-y-[4px] hover:md:translate-y-[5px] hover:lg:translate-y-[6px] hover:shadow-[0_2px_3px_rgba(0,0,0,0.2),inset_0_-1px_2px_rgba(255,255,255,0.8)] hover:bg-[#e8e8e0]">
+                        <span
+                            class="text-[9px] sm:text-[10px] md:text-xs text-gray-400/70 font-medium select-none">B3</span>
+                    </div>
+                </div>
+
+                <!-- Octave 4 -->
+                <!-- C4 -->
+                <div class="relative shrink-0">
+                    <div
+                        class="w-12 sm:w-14 md:w-16 lg:w-20 h-48 sm:h-56 md:h-64 lg:h-80 bg-gradient-to-b from-[#fffff8] to-[#f0f0e8] border-x border-b-[8px] md:border-b-[10px] lg:border-b-[12px] border-x-gray-300 border-b-gray-300 rounded-b-md sm:rounded-b-lg flex justify-center items-end pb-2 sm:pb-3 transition-all duration-100 cursor-pointer shadow-[0_4px_6px_rgba(0,0,0,0.2),inset_0_-1px_2px_rgba(255,255,255,0.8)] hover:border-b-[4px] hover:md:border-b-[5px] hover:lg:border-b-[6px] hover:translate-y-[4px] hover:md:translate-y-[5px] hover:lg:translate-y-[6px] hover:shadow-[0_2px_3px_rgba(0,0,0,0.2),inset_0_-1px_2px_rgba(255,255,255,0.8)] hover:bg-[#e8e8e0]">
+                        <span
+                            class="text-[9px] sm:text-[10px] md:text-xs text-gray-400/70 font-medium select-none">C4</span>
+                    </div>
+                    <!-- C#4 -->
+                    <div
+                        class="absolute top-0 -right-[14px] sm:-right-[17px] md:-right-[19px] lg:-right-[24px] w-[28px] sm:w-[34px] md:w-[38px] lg:w-[48px] h-32 sm:h-36 md:h-40 lg:h-52 z-20 cursor-pointer group/black">
+                        <div
+                            class="w-full h-full bg-gradient-to-b from-gray-700 via-gray-900 to-[#111] rounded-b-sm border-x border-gray-500/30 border-b-[8px] md:border-b-[10px] lg:border-b-[12px] border-[#000] shadow-[0_8px_12px_rgba(0,0,0,0.8),inset_0_1px_2px_rgba(255,255,255,0.2)] group-hover/black:border-b-[4px] group-hover/black:md:border-b-[5px] group-hover/black:lg:border-b-[6px] group-hover/black:translate-y-[4px] group-hover/black:md:translate-y-[5px] group-hover/black:lg:translate-y-[6px] group-hover/black:shadow-[0_4px_6px_rgba(0,0,0,0.8),inset_0_1px_2px_rgba(255,255,255,0.2)] transition-all duration-100 flex justify-center items-end pb-1 lg:pb-2">
+                            <span
+                                class="text-[7px] sm:text-[8px] lg:text-[9px] text-gray-300 font-medium select-none group-hover/black:text-white">C#4</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- D4 -->
+                <div class="relative shrink-0">
+                    <div
+                        class="w-12 sm:w-14 md:w-16 lg:w-20 h-48 sm:h-56 md:h-64 lg:h-80 bg-gradient-to-b from-[#fffff8] to-[#f0f0e8] border-x border-b-[8px] md:border-b-[10px] lg:border-b-[12px] border-x-gray-300 border-b-gray-300 rounded-b-md sm:rounded-b-lg flex justify-center items-end pb-2 sm:pb-3 transition-all duration-100 cursor-pointer shadow-[0_4px_6px_rgba(0,0,0,0.2),inset_0_-1px_2px_rgba(255,255,255,0.8)] hover:border-b-[4px] hover:md:border-b-[5px] hover:lg:border-b-[6px] hover:translate-y-[4px] hover:md:translate-y-[5px] hover:lg:translate-y-[6px] hover:shadow-[0_2px_3px_rgba(0,0,0,0.2),inset_0_-1px_2px_rgba(255,255,255,0.8)] hover:bg-[#e8e8e0]">
+                        <span
+                            class="text-[9px] sm:text-[10px] md:text-xs text-gray-400/70 font-medium select-none">D4</span>
+                    </div>
+                    <!-- D#4 -->
+                    <div
+                        class="absolute top-0 -right-[14px] sm:-right-[17px] md:-right-[19px] lg:-right-[24px] w-[28px] sm:w-[34px] md:w-[38px] lg:w-[48px] h-32 sm:h-36 md:h-40 lg:h-52 z-20 cursor-pointer group/black">
+                        <div
+                            class="w-full h-full bg-gradient-to-b from-gray-700 via-gray-900 to-[#111] rounded-b-sm border-x border-gray-500/30 border-b-[8px] md:border-b-[10px] lg:border-b-[12px] border-[#000] shadow-[0_8px_12px_rgba(0,0,0,0.8),inset_0_1px_2px_rgba(255,255,255,0.2)] group-hover/black:border-b-[4px] group-hover/black:md:border-b-[5px] group-hover/black:lg:border-b-[6px] group-hover/black:translate-y-[4px] group-hover/black:md:translate-y-[5px] group-hover/black:lg:translate-y-[6px] group-hover/black:shadow-[0_4px_6px_rgba(0,0,0,0.8),inset_0_1px_2px_rgba(255,255,255,0.2)] transition-all duration-100 flex justify-center items-end pb-1 lg:pb-2">
+                            <span
+                                class="text-[7px] sm:text-[8px] lg:text-[9px] text-gray-300 font-medium select-none group-hover/black:text-white">D#4</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- E4 -->
+                <div class="relative shrink-0">
+                    <div
+                        class="w-12 sm:w-14 md:w-16 lg:w-20 h-48 sm:h-56 md:h-64 lg:h-80 bg-gradient-to-b from-[#fffff8] to-[#f0f0e8] border-x border-b-[8px] md:border-b-[10px] lg:border-b-[12px] border-x-gray-300 border-b-gray-300 rounded-b-md sm:rounded-b-lg flex justify-center items-end pb-2 sm:pb-3 transition-all duration-100 cursor-pointer shadow-[0_4px_6px_rgba(0,0,0,0.2),inset_0_-1px_2px_rgba(255,255,255,0.8)] hover:border-b-[4px] hover:md:border-b-[5px] hover:lg:border-b-[6px] hover:translate-y-[4px] hover:md:translate-y-[5px] hover:lg:translate-y-[6px] hover:shadow-[0_2px_3px_rgba(0,0,0,0.2),inset_0_-1px_2px_rgba(255,255,255,0.8)] hover:bg-[#e8e8e0]">
+                        <span
+                            class="text-[9px] sm:text-[10px] md:text-xs text-gray-400/70 font-medium select-none">E4</span>
+                    </div>
+                </div>
+
+                <!-- F4 -->
+                <div class="relative shrink-0">
+                    <div
+                        class="w-12 sm:w-14 md:w-16 lg:w-20 h-48 sm:h-56 md:h-64 lg:h-80 bg-gradient-to-b from-[#fffff8] to-[#f0f0e8] border-x border-b-[8px] md:border-b-[10px] lg:border-b-[12px] border-x-gray-300 border-b-gray-300 rounded-b-md sm:rounded-b-lg flex justify-center items-end pb-2 sm:pb-3 transition-all duration-100 cursor-pointer shadow-[0_4px_6px_rgba(0,0,0,0.2),inset_0_-1px_2px_rgba(255,255,255,0.8)] hover:border-b-[4px] hover:md:border-b-[5px] hover:lg:border-b-[6px] hover:translate-y-[4px] hover:md:translate-y-[5px] hover:lg:translate-y-[6px] hover:shadow-[0_2px_3px_rgba(0,0,0,0.2),inset_0_-1px_2px_rgba(255,255,255,0.8)] hover:bg-[#e8e8e0]">
+                        <span
+                            class="text-[9px] sm:text-[10px] md:text-xs text-gray-400/70 font-medium select-none">F4</span>
+                    </div>
+                    <!-- F#4 -->
+                    <div
+                        class="absolute top-0 -right-[14px] sm:-right-[17px] md:-right-[19px] lg:-right-[24px] w-[28px] sm:w-[34px] md:w-[38px] lg:w-[48px] h-32 sm:h-36 md:h-40 lg:h-52 z-20 cursor-pointer group/black">
+                        <div
+                            class="w-full h-full bg-gradient-to-b from-gray-700 via-gray-900 to-[#111] rounded-b-sm border-x border-gray-500/30 border-b-[8px] md:border-b-[10px] lg:border-b-[12px] border-[#000] shadow-[0_8px_12px_rgba(0,0,0,0.8),inset_0_1px_2px_rgba(255,255,255,0.2)] group-hover/black:border-b-[4px] group-hover/black:md:border-b-[5px] group-hover/black:lg:border-b-[6px] group-hover/black:translate-y-[4px] group-hover/black:md:translate-y-[5px] group-hover/black:lg:translate-y-[6px] group-hover/black:shadow-[0_4px_6px_rgba(0,0,0,0.8),inset_0_1px_2px_rgba(255,255,255,0.2)] transition-all duration-100 flex justify-center items-end pb-1 lg:pb-2">
+                            <span
+                                class="text-[7px] sm:text-[8px] lg:text-[9px] text-gray-300 font-medium select-none group-hover/black:text-white">F#4</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- G4 -->
+                <div class="relative shrink-0">
+                    <div
+                        class="w-12 sm:w-14 md:w-16 lg:w-20 h-48 sm:h-56 md:h-64 lg:h-80 bg-gradient-to-b from-[#fffff8] to-[#f0f0e8] border-x border-b-[8px] md:border-b-[10px] lg:border-b-[12px] border-x-gray-300 border-b-gray-300 rounded-b-md sm:rounded-b-lg flex justify-center items-end pb-2 sm:pb-3 transition-all duration-100 cursor-pointer shadow-[0_4px_6px_rgba(0,0,0,0.2),inset_0_-1px_2px_rgba(255,255,255,0.8)] hover:border-b-[4px] hover:md:border-b-[5px] hover:lg:border-b-[6px] hover:translate-y-[4px] hover:md:translate-y-[5px] hover:lg:translate-y-[6px] hover:shadow-[0_2px_3px_rgba(0,0,0,0.2),inset_0_-1px_2px_rgba(255,255,255,0.8)] hover:bg-[#e8e8e0]">
+                        <span
+                            class="text-[9px] sm:text-[10px] md:text-xs text-gray-400/70 font-medium select-none">G4</span>
+                    </div>
+                    <!-- G#4 -->
+                    <div
+                        class="absolute top-0 -right-[14px] sm:-right-[17px] md:-right-[19px] lg:-right-[24px] w-[28px] sm:w-[34px] md:w-[38px] lg:w-[48px] h-32 sm:h-36 md:h-40 lg:h-52 z-20 cursor-pointer group/black">
+                        <div
+                            class="w-full h-full bg-gradient-to-b from-gray-700 via-gray-900 to-[#111] rounded-b-sm border-x border-gray-500/30 border-b-[8px] md:border-b-[10px] lg:border-b-[12px] border-[#000] shadow-[0_8px_12px_rgba(0,0,0,0.8),inset_0_1px_2px_rgba(255,255,255,0.2)] group-hover/black:border-b-[4px] group-hover/black:md:border-b-[5px] group-hover/black:lg:border-b-[6px] group-hover/black:translate-y-[4px] group-hover/black:md:translate-y-[5px] group-hover/black:lg:translate-y-[6px] group-hover/black:shadow-[0_4px_6px_rgba(0,0,0,0.8),inset_0_1px_2px_rgba(255,255,255,0.2)] transition-all duration-100 flex justify-center items-end pb-1 lg:pb-2">
+                            <span
+                                class="text-[7px] sm:text-[8px] lg:text-[9px] text-gray-300 font-medium select-none group-hover/black:text-white">G#4</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- A4 -->
+                <div class="relative shrink-0">
+                    <div
+                        class="w-12 sm:w-14 md:w-16 lg:w-20 h-48 sm:h-56 md:h-64 lg:h-80 bg-gradient-to-b from-[#fffff8] to-[#f0f0e8] border-x border-b-[8px] md:border-b-[10px] lg:border-b-[12px] border-x-gray-300 border-b-gray-300 rounded-b-md sm:rounded-b-lg flex justify-center items-end pb-2 sm:pb-3 transition-all duration-100 cursor-pointer shadow-[0_4px_6px_rgba(0,0,0,0.2),inset_0_-1px_2px_rgba(255,255,255,0.8)] hover:border-b-[4px] hover:md:border-b-[5px] hover:lg:border-b-[6px] hover:translate-y-[4px] hover:md:translate-y-[5px] hover:lg:translate-y-[6px] hover:shadow-[0_2px_3px_rgba(0,0,0,0.2),inset_0_-1px_2px_rgba(255,255,255,0.8)] hover:bg-[#e8e8e0]">
+                        <span
+                            class="text-[9px] sm:text-[10px] md:text-xs text-gray-400/70 font-medium select-none">A4</span>
+                    </div>
+                    <!-- A#4 -->
+                    <div
+                        class="absolute top-0 -right-[14px] sm:-right-[17px] md:-right-[19px] lg:-right-[24px] w-[28px] sm:w-[34px] md:w-[38px] lg:w-[48px] h-32 sm:h-36 md:h-40 lg:h-52 z-20 cursor-pointer group/black">
+                        <div
+                            class="w-full h-full bg-gradient-to-b from-gray-700 via-gray-900 to-[#111] rounded-b-sm border-x border-gray-500/30 border-b-[8px] md:border-b-[10px] lg:border-b-[12px] border-[#000] shadow-[0_8px_12px_rgba(0,0,0,0.8),inset_0_1px_2px_rgba(255,255,255,0.2)] group-hover/black:border-b-[4px] group-hover/black:md:border-b-[5px] group-hover/black:lg:border-b-[6px] group-hover/black:translate-y-[4px] group-hover/black:md:translate-y-[5px] group-hover/black:lg:translate-y-[6px] group-hover/black:shadow-[0_4px_6px_rgba(0,0,0,0.8),inset_0_1px_2px_rgba(255,255,255,0.2)] transition-all duration-100 flex justify-center items-end pb-1 lg:pb-2">
+                            <span
+                                class="text-[7px] sm:text-[8px] lg:text-[9px] text-gray-300 font-medium select-none group-hover/black:text-white">A#4</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- B4 -->
+                <div class="relative shrink-0">
+                    <div
+                        class="w-12 sm:w-14 md:w-16 lg:w-20 h-48 sm:h-56 md:h-64 lg:h-80 bg-gradient-to-b from-[#fffff8] to-[#f0f0e8] border-x border-b-[8px] md:border-b-[10px] lg:border-b-[12px] border-x-gray-300 border-b-gray-300 rounded-b-md sm:rounded-b-lg flex justify-center items-end pb-2 sm:pb-3 transition-all duration-100 cursor-pointer shadow-[0_4px_6px_rgba(0,0,0,0.2),inset_0_-1px_2px_rgba(255,255,255,0.8)] hover:border-b-[4px] hover:md:border-b-[5px] hover:lg:border-b-[6px] hover:translate-y-[4px] hover:md:translate-y-[5px] hover:lg:translate-y-[6px] hover:shadow-[0_2px_3px_rgba(0,0,0,0.2),inset_0_-1px_2px_rgba(255,255,255,0.8)] hover:bg-[#e8e8e0]">
+                        <span
+                            class="text-[9px] sm:text-[10px] md:text-xs text-gray-400/70 font-medium select-none">B4</span>
+                    </div>
+                </div>
+
+                <!-- C5 -->
+                <div class="relative shrink-0">
+                    <div
+                        class="w-12 sm:w-14 md:w-16 lg:w-20 h-48 sm:h-56 md:h-64 lg:h-80 bg-gradient-to-b from-[#fffff8] to-[#f0f0e8] border-x border-b-[8px] md:border-b-[10px] lg:border-b-[12px] border-x-gray-300 border-b-gray-300 rounded-b-md sm:rounded-b-lg flex justify-center items-end pb-2 sm:pb-3 transition-all duration-100 cursor-pointer shadow-[0_4px_6px_rgba(0,0,0,0.2),inset_0_-1px_2px_rgba(255,255,255,0.8)] hover:border-b-[4px] hover:md:border-b-[5px] hover:lg:border-b-[6px] hover:translate-y-[4px] hover:md:translate-y-[5px] hover:lg:translate-y-[6px] hover:shadow-[0_2px_3px_rgba(0,0,0,0.2),inset_0_-1px_2px_rgba(255,255,255,0.8)] hover:bg-[#e8e8e0]">
+                        <span
+                            class="text-[9px] sm:text-[10px] md:text-xs text-gray-400/70 font-medium select-none">C5</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
